@@ -1,0 +1,19 @@
+{
+  "name": "greek-irregular-verb-trainer",
+  "version": "1.0.0",
+  "description": "Modern Greek Irregular Verbs Trainer for B1 Level exam preparation",
+  "main": "app.js",
+  "scripts": {
+    "start": "npx serve -s . -l 8080",
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:headed": "npx playwright test --headed"
+  },
+  "keywords": ["greek", "language", "learning", "verbs", "conjugation", "B1"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "serve": "^14.2.5"
+  }
+}

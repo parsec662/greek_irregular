@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greek Irregular Verbs Trainer - B1 Level</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">&#945;&#946;</span>
+                <h1>Greek Verb Trainer</h1>
+            </div>
+            <div class="level-badge">B1 Level</div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" data-view="dashboard">
+                <span class="nav-icon">&#128200;</span>
+                Dashboard
+            </button>
+            <button class="nav-btn" data-view="learn">
+                <span class="nav-icon">&#128218;</span>
+                Learn
+            </button>
+            <button class="nav-btn" data-view="practice">
+                <span class="nav-icon">&#9998;</span>
+                Practice
+            </button>
+            <button class="nav-btn" data-view="conjugate">
+                <span class="nav-icon">&#128221;</span>
+                Conjugate
+            </button>
+            <button class="nav-btn" data-view="exam">
+                <span class="nav-icon">&#127942;</span>
+                Exam Mode
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="dashboard-header">
+                    <h2>Welcome to Greek Verb Mastery!</h2>
+                    <p>Master Modern Greek irregular verbs for your B1 exam</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">&#128218;</div>
+                        <div class="stat-value" id="verbs-learned">0</div>
+                        <div class="stat-label">Verbs Learned</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#9989;</div>
+                        <div class="stat-value" id="correct-answers">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#128293;</div>
+                        <div class="stat-value" id="streak-count">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">&#127942;</div>
+                        <div class="stat-value" id="mastery-percent">0%</div>
+                        <div class="stat-label">Mastery</div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>Quick Start</h3>
+                    <div class="action-cards">
+                        <button class="action-card" data-action="quick-practice">
+                            <span class="action-icon">&#9889;</span>
+                            <span class="action-title">Quick Practice</span>
+                            <span class="action-desc">5 random verbs</span>
+                        </button>
+                        <button class="action-card" data-action="weak-verbs">
+                            <span class="action-icon">&#128170;</span>
+                            <span class="action-title">Weak Verbs</span>
+                            <span class="action-desc">Practice difficult ones</span>
+                        </button>
+                        <button class="action-card" data-action="new-verb">
+                            <span class="action-icon">&#10024;</span>
+                            <span class="action-title">Learn New</span>
+                            <span class="action-desc">Add a new verb</span>
+                        </button>
+                        <button class="action-card" data-action="full-exam">
+                            <span class="action-icon">&#128187;</span>
+                            <span class="action-title">Mock Exam</span>
+                            <span class="action-desc">Test your knowledge</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h3>Your Progress</h3>
+                    <div class="progress-bars">
+                        <div class="progress-item">
+                            <span class="progress-label">Present Tense</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-present" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-percent" id="percent-present">0%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Past Simple</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-past" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-percent" id="percent-past">0%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Imperfect</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-imperfect" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-percent" id="percent-imperfect">0%</span>
+                        </div>
+                        <div class="progress-item">
+                            <span class="progress-label">Future</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-future" style="width: 0%"></div>
+                            </div>
+                            <span class="progress-percent" id="percent-future">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learn View -->
+            <section id="learn-view" class="view">
+                <div class="learn-header">
+                    <h2>Learn Irregular Verbs</h2>
+                    <p>Study each verb with examples and audio</p>
+                </div>
+
+                <div class="verb-filter">
+                    <select id="verb-category-filter">
+                        <option value="all">All Verbs</option>
+                        <option value="motion">Motion Verbs</option>
+                        <option value="state">State Verbs</option>
+                        <option value="action">Action Verbs</option>
+                        <option value="communication">Communication</option>
+                        <option value="perception">Perception</option>
+                    </select>
+                    <select id="verb-status-filter">
+                        <option value="all">All Status</option>
+                        <option value="new">Not Learned</option>
+                        <option value="learning">Learning</option>
+                        <option value="mastered">Mastered</option>
+                    </select>
+                </div>
+
+                <div class="verb-list" id="verb-list">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Verb Detail Modal -->
+                <div class="modal" id="verb-modal">
+                    <div class="modal-content verb-detail">
+                        <button class="modal-close">&times;</button>
+                        <div class="verb-header">
+                            <h2 id="modal-verb-infinitive"></h2>
+                            <p id="modal-verb-translation"></p>
+                            <span class="verb-category" id="modal-verb-category"></span>
+                        </div>
+
+                        <div class="verb-examples" id="modal-verb-examples">
+                            <!-- Examples populated by JS -->
+                        </div>
+
+                        <div class="conjugation-tables">
+                            <div class="tense-tabs">
+                                <button class="tense-tab active" data-tense="present">Present</button>
+                                <button class="tense-tab" data-tense="past">Past Simple</button>
+                                <button class="tense-tab" data-tense="imperfect">Imperfect</button>
+                                <button class="tense-tab" data-tense="future">Future</button>
+                                <button class="tense-tab" data-tense="perfect">Perfect</button>
+                                <button class="tense-tab" data-tense="pastPerfect">Past Perfect</button>
+                            </div>
+                            <div class="conjugation-table" id="modal-conjugation-table">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button class="btn btn-secondary" id="mark-learned">Mark as Learned</button>
+                            <button class="btn btn-primary" id="practice-verb">Practice This Verb</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practice View -->
+            <section id="practice-view" class="view">
+                <div class="practice-header">
+                    <h2>Practice Mode</h2>
+                    <div class="practice-score">
+                        <span>Score: <strong id="practice-score">0</strong></span>
+                        <span>Streak: <strong id="practice-streak">0</strong></span>
+                    </div>
+                </div>
+
+                <div class="practice-settings">
+                    <div class="setting-group">
+                        <label>Tense:</label>
+                        <select id="practice-tense">
+                            <option value="all">All Tenses</option>
+                            <option value="present">Present</option>
+                            <option value="past">Past Simple</option>
+                            <option value="imperfect">Imperfect</option>
+                            <option value="future">Future</option>
+                            <option value="perfect">Perfect</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Mode:</label>
+                        <select id="practice-mode">
+                            <option value="multiple-choice">Multiple Choice</option>
+                            <option value="fill-blank">Fill in the Blank</option>
+                            <option value="translate">Translation</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="start-practice">Start Practice</button>
+                </div>
+
+                <div class="practice-area" id="practice-area">
+                    <div class="practice-prompt" id="practice-prompt">
+                        <!-- Question appears here -->
+                    </div>
+                    <div class="practice-options" id="practice-options">
+                        <!-- Options appear here -->
+                    </div>
+                    <div class="practice-input" id="practice-input" style="display: none;">
+                        <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off">
+                        <button class="btn btn-primary" id="submit-answer">Check</button>
+                    </div>
+                    <div class="practice-feedback" id="practice-feedback">
+                        <!-- Feedback appears here -->
+                    </div>
+                    <button class="btn btn-secondary" id="next-question" style="display: none;">Next Question</button>
+                </div>
+            </section>
+
+            <!-- Conjugate View -->
+            <section id="conjugate-view" class="view">
+                <div class="conjugate-header">
+                    <h2>Full Conjugation Challenge</h2>
+                    <p>Conjugate the verb in all persons</p>
+                </div>
+
+                <div class="conjugate-challenge" id="conjugate-challenge">
+                    <div class="challenge-verb">
+                        <h3 id="challenge-verb-name"></h3>
+                        <p id="challenge-verb-translation"></p>
+                        <span class="challenge-tense" id="challenge-tense"></span>
+                    </div>
+
+                    <div class="conjugation-inputs">
+                        <div class="conj-row">
+                            <label>Εγώ</label>
+                            <input type="text" class="conj-input" data-person="0" autocomplete="off">
+                            <span class="conj-feedback"></span>
+                        </div>
+                        <div class="conj-row">
+                            <label>Εσύ</label>
+                            <input type="text" class="conj-input" data-person="1" autocomplete="off">
+                            <span class="conj-feedback"></span>
+                        </div>
+                        <div class="conj-row">
+                            <label>Αυτός/ή/ό</label>
+                            <input type="text" class="conj-input" data-person="2" autocomplete="off">
+                            <span class="conj-feedback"></span>
+                        </div>
+                        <div class="conj-row">
+                            <label>Εμείς</label>
+                            <input type="text" class="conj-input" data-person="3" autocomplete="off">
+                            <span class="conj-feedback"></span>
+                        </div>
+                        <div class="conj-row">
+                            <label>Εσείς</label>
+                            <input type="text" class="conj-input" data-person="4" autocomplete="off">
+                            <span class="conj-feedback"></span>
+                        </div>
+                        <div class="conj-row">
+                            <label>Αυτοί/ές/ά</label>
+                            <input type="text" class="conj-input" data-person="5" autocomplete="off">
+                            <span class="conj-feedback"></span>
+                        </div>
+                    </div>
+
+                    <div class="challenge-actions">
+                        <button class="btn btn-secondary" id="show-hint">Show Hint</button>
+                        <button class="btn btn-primary" id="check-conjugation">Check All</button>
+                        <button class="btn btn-secondary" id="new-challenge">New Verb</button>
+                    </div>
+
+                    <div class="challenge-result" id="challenge-result"></div>
+                </div>
+            </section>
+
+            <!-- Exam View -->
+            <section id="exam-view" class="view">
+                <div class="exam-header">
+                    <h2>Exam Mode</h2>
+                    <p>Simulate real B1 exam conditions</p>
+                </div>
+
+                <div class="exam-setup" id="exam-setup">
+                    <div class="exam-options">
+                        <h3>Configure Your Exam</h3>
+                        <div class="exam-option">
+                            <label>Number of Questions:</label>
+                            <select id="exam-questions">
+                                <option value="10">10 Questions (Quick)</option>
+                                <option value="20" selected>20 Questions (Standard)</option>
+                                <option value="30">30 Questions (Full)</option>
+                            </select>
+                        </div>
+                        <div class="exam-option">
+                            <label>Time Limit:</label>
+                            <select id="exam-time">
+                                <option value="0">No Limit</option>
+                                <option value="10">10 Minutes</option>
+                                <option value="15" selected>15 Minutes</option>
+                                <option value="20">20 Minutes</option>
+                            </select>
+                        </div>
+                        <div class="exam-option">
+                            <label>Difficulty:</label>
+                            <select id="exam-difficulty">
+                                <option value="easy">Easy (Common Verbs)</option>
+                                <option value="medium" selected>Medium (Mixed)</option>
+                                <option value="hard">Hard (All Tenses)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="start-exam">Start Exam</button>
+                </div>
+
+                <div class="exam-active" id="exam-active" style="display: none;">
+                    <div class="exam-status">
+                        <div class="exam-timer" id="exam-timer">15:00</div>
+                        <div class="exam-progress">
+                            Question <span id="exam-current">1</span> of <span id="exam-total">20</span>
+                        </div>
+                    </div>
+
+                    <div class="exam-question" id="exam-question">
+                        <!-- Question content -->
+                    </div>
+
+                    <div class="exam-answers" id="exam-answers">
+                        <!-- Answer options -->
+                    </div>
+
+                    <div class="exam-nav">
+                        <button class="btn btn-secondary" id="exam-prev" disabled>Previous</button>
+                        <button class="btn btn-primary" id="exam-next">Next</button>
+                        <button class="btn btn-success" id="exam-finish" style="display: none;">Finish Exam</button>
+                    </div>
+                </div>
+
+                <div class="exam-results" id="exam-results" style="display: none;">
+                    <div class="results-header">
+                        <h3>Exam Complete!</h3>
+                        <div class="results-score">
+                            <span class="score-value" id="exam-score-value">0</span>
+                            <span class="score-total">/ <span id="exam-score-total">20</span></span>
+                        </div>
+                        <div class="score-percentage" id="exam-percentage">0%</div>
+                        <div class="score-grade" id="exam-grade">-</div>
+                    </div>
+
+                    <div class="results-breakdown" id="results-breakdown">
+                        <!-- Detailed results -->
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn btn-secondary" id="review-answers">Review Answers</button>
+                        <button class="btn btn-primary" id="retry-exam">Try Again</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Greek Irregular Verbs Trainer - B1 Level | Made for exam success!</p>
+        </footer>
+    </div>
+
+    <script src="verbs.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
