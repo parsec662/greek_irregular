@@ -286,11 +286,11 @@ class GreekVerbTrainer {
         // Render examples
         const examplesContainer = document.getElementById('modal-verb-examples');
         examplesContainer.innerHTML = `
-            <h4>Examples</h4>
+            <h4>Примеры</h4>
             ${verb.examples.map(ex => `
                 <div class="example-item">
                     <div class="example-greek">${ex.greek}</div>
-                    <div class="example-english">${ex.english}</div>
+                    <div class="example-english">${ex.russian}</div>
                 </div>
             `).join('')}
         `;
@@ -304,7 +304,7 @@ class GreekVerbTrainer {
 
         // Update button text
         const isLearned = this.progress.verbsLearned.includes(verb.id);
-        document.getElementById('mark-learned').textContent = isLearned ? 'Learned!' : 'Mark as Learned';
+        document.getElementById('mark-learned').textContent = isLearned ? 'Изучено!' : 'Отметить как изученное';
 
         document.getElementById('verb-modal').classList.add('active');
     }
@@ -415,7 +415,9 @@ class GreekVerbTrainer {
     createQuestion(verb, tense, person, mode) {
         const correctAnswer = verb.conjugations[tense][person];
         const personLabel = PERSONS[person].greek;
+        const russianPerson = PERSONS[person].russian;
         const tenseLabel = TENSES[tense].name;
+        const russianTense = TENSES[tense].russian;
 
         if (mode === 'multiple-choice') {
             const options = this.generateWrongOptions(verb, tense, person, correctAnswer);
@@ -426,7 +428,7 @@ class GreekVerbTrainer {
                 verb: verb,
                 tense: tense,
                 person: person,
-                question: `What is "${verb.infinitive}" (${verb.translation}) in ${tenseLabel} for ${personLabel}?`,
+                question: `Как будет "${verb.infinitive}" (${verb.translation}) в ${russianTense} для ${personLabel}?`,
                 context: verb.examples[0].greek,
                 correctAnswer: correctAnswer,
                 options: this.shuffleArray(options)
@@ -437,8 +439,8 @@ class GreekVerbTrainer {
                 verb: verb,
                 tense: tense,
                 person: person,
-                question: `Conjugate "${verb.infinitive}" (${verb.translation}) in ${tenseLabel} for ${personLabel}`,
-                context: `Example: ${verb.examples[0].greek}`,
+                question: `Проспрягайте "${verb.infinitive}" (${verb.translation}) в ${russianTense} для ${personLabel}`,
+                context: `Пример: ${verb.examples[0].greek}`,
                 correctAnswer: correctAnswer
             };
         } else {
@@ -448,22 +450,21 @@ class GreekVerbTrainer {
                 verb: verb,
                 tense: tense,
                 person: person,
-                question: `Translate to Greek: "${PERSONS[person].english} ${this.getEnglishConjugation(verb, tense)}"`,
-                context: `Verb: ${verb.infinitive} - ${verb.translation}`,
+                question: `Переведите на греческий: "${russianPerson} ${verb.translation}"`,
+                context: `Глагол: ${verb.infinitive} - ${verb.translation}`,
                 correctAnswer: correctAnswer
             };
         }
     }
 
-    getEnglishConjugation(verb, tense) {
-        const baseTranslation = verb.translation.replace('to ', '');
+    getRussianTenseDescription(tense) {
         switch (tense) {
-            case 'past': return `${baseTranslation}ed (past)`;
-            case 'imperfect': return `was ${baseTranslation}ing`;
-            case 'future': return `will ${baseTranslation}`;
-            case 'perfect': return `have ${baseTranslation}ed`;
-            case 'pastPerfect': return `had ${baseTranslation}ed`;
-            default: return baseTranslation;
+            case 'past': return 'в прошедшем';
+            case 'imperfect': return 'в имперфекте';
+            case 'future': return 'в будущем';
+            case 'perfect': return 'в перфекте';
+            case 'pastPerfect': return 'в плюсквамперфекте';
+            default: return 'в настоящем';
         }
     }
 
@@ -573,7 +574,7 @@ class GreekVerbTrainer {
             this.practiceStreak++;
             feedbackContainer.innerHTML = `
                 <div class="feedback-icon">&#9989;</div>
-                <div class="feedback-text">Correct!</div>
+                <div class="feedback-text">Правильно!</div>
                 <div class="feedback-explanation">${question.verb.examples[0].greek}</div>
             `;
             feedbackContainer.classList.add('correct');
@@ -581,8 +582,8 @@ class GreekVerbTrainer {
             this.practiceStreak = 0;
             feedbackContainer.innerHTML = `
                 <div class="feedback-icon">&#10060;</div>
-                <div class="feedback-text">Incorrect</div>
-                <div class="feedback-explanation">The correct answer is: <strong>${correctAnswer}</strong></div>
+                <div class="feedback-text">Неправильно</div>
+                <div class="feedback-explanation">Правильный ответ: <strong>${correctAnswer}</strong></div>
             `;
             feedbackContainer.classList.add('incorrect');
         }
@@ -608,8 +609,8 @@ class GreekVerbTrainer {
         const percentage = Math.round((this.practiceScore / this.practiceQuestions.length) * 100);
 
         promptContainer.innerHTML = `
-            <div class="question-text">Practice Complete!</div>
-            <div class="question-context">You scored ${this.practiceScore} out of ${this.practiceQuestions.length} (${percentage}%)</div>
+            <div class="question-text">Практика завершена!</div>
+            <div class="question-context">Ваш результат: ${this.practiceScore} из ${this.practiceQuestions.length} (${percentage}%)</div>
         `;
 
         optionsContainer.innerHTML = '';
@@ -619,8 +620,8 @@ class GreekVerbTrainer {
 
         optionsContainer.style.display = 'grid';
         optionsContainer.innerHTML = `
-            <button class="option-btn" onclick="app.startPractice()">Practice Again</button>
-            <button class="option-btn" onclick="app.switchView('dashboard')">Back to Dashboard</button>
+            <button class="option-btn" onclick="app.startPractice()">Практиковаться снова</button>
+            <button class="option-btn" onclick="app.switchView('dashboard')">На главную</button>
         `;
     }
 
@@ -711,14 +712,14 @@ class GreekVerbTrainer {
             resultContainer.classList.add('success');
             resultContainer.innerHTML = `
                 <div class="feedback-icon">&#127881;</div>
-                <div class="feedback-text">Perfect! All 6 forms correct!</div>
+                <div class="feedback-text">Отлично! Все 6 форм правильные!</div>
             `;
             this.markVerbLearned(this.currentChallengeVerb.id);
         } else {
             resultContainer.classList.add('partial');
             resultContainer.innerHTML = `
-                <div class="feedback-text">${correctCount}/6 correct</div>
-                <div class="feedback-explanation">Keep practicing this verb!</div>
+                <div class="feedback-text">${correctCount}/6 правильно</div>
+                <div class="feedback-explanation">Продолжайте практиковать этот глагол!</div>
             `;
         }
 
@@ -788,7 +789,7 @@ class GreekVerbTrainer {
                 verb: verb,
                 tense: tense,
                 person: person,
-                question: `Conjugate "${verb.infinitive}" in ${TENSES[tense].name} for ${PERSONS[person].greek}`,
+                question: `Проспрягайте "${verb.infinitive}" в ${TENSES[tense].russian} для ${PERSONS[person].greek}`,
                 context: verb.translation,
                 correctAnswer: correctAnswer,
                 options: this.shuffleArray(options)
@@ -825,7 +826,7 @@ class GreekVerbTrainer {
         document.getElementById('exam-current').textContent = this.examIndex + 1;
 
         document.getElementById('exam-question').innerHTML = `
-            <div class="q-number">Question ${this.examIndex + 1}</div>
+            <div class="q-number">Вопрос ${this.examIndex + 1}</div>
             <div class="q-text">${question.question}</div>
             <div class="q-context">${question.context}</div>
         `;
@@ -888,10 +889,10 @@ class GreekVerbTrainer {
         let grade;
         let gradeClass;
 
-        if (percentage >= 90) { grade = 'Excellent!'; gradeClass = 'excellent'; }
-        else if (percentage >= 75) { grade = 'Good!'; gradeClass = 'good'; }
-        else if (percentage >= 60) { grade = 'Pass'; gradeClass = 'pass'; }
-        else { grade = 'Need Practice'; gradeClass = 'fail'; }
+        if (percentage >= 90) { grade = 'Отлично!'; gradeClass = 'excellent'; }
+        else if (percentage >= 75) { grade = 'Хорошо!'; gradeClass = 'good'; }
+        else if (percentage >= 60) { grade = 'Зачёт'; gradeClass = 'pass'; }
+        else { grade = 'Нужна практика'; gradeClass = 'fail'; }
 
         document.getElementById('exam-active').style.display = 'none';
         document.getElementById('exam-results').style.display = 'block';
@@ -911,7 +912,7 @@ class GreekVerbTrainer {
     renderExamBreakdown() {
         const container = document.getElementById('results-breakdown');
         container.innerHTML = this.examQuestions.map((q, i) => {
-            const userAnswer = this.examAnswers[i] || 'No answer';
+            const userAnswer = this.examAnswers[i] || 'Нет ответа';
             const isCorrect = userAnswer === q.correctAnswer;
 
             return `

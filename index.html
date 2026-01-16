@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greek Irregular Verbs Trainer - B1 Level</title>
+    <title>Тренажёр греческих неправильных глаголов - Уровень B1</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -13,32 +13,32 @@
         <header class="header">
             <div class="logo">
                 <span class="logo-icon">&#945;&#946;</span>
-                <h1>Greek Verb Trainer</h1>
+                <h1>Тренажёр греческих глаголов</h1>
             </div>
-            <div class="level-badge">B1 Level</div>
+            <div class="level-badge">Уровень B1</div>
         </header>
 
         <!-- Navigation -->
         <nav class="main-nav">
             <button class="nav-btn active" data-view="dashboard">
                 <span class="nav-icon">&#128200;</span>
-                Dashboard
+                Главная
             </button>
             <button class="nav-btn" data-view="learn">
                 <span class="nav-icon">&#128218;</span>
-                Learn
+                Учить
             </button>
             <button class="nav-btn" data-view="practice">
                 <span class="nav-icon">&#9998;</span>
-                Practice
+                Практика
             </button>
             <button class="nav-btn" data-view="conjugate">
                 <span class="nav-icon">&#128221;</span>
-                Conjugate
+                Спряжение
             </button>
             <button class="nav-btn" data-view="exam">
                 <span class="nav-icon">&#127942;</span>
-                Exam Mode
+                Экзамен
             </button>
         </nav>
 
@@ -47,85 +47,85 @@
             <!-- Dashboard View -->
             <section id="dashboard-view" class="view active">
                 <div class="dashboard-header">
-                    <h2>Welcome to Greek Verb Mastery!</h2>
-                    <p>Master Modern Greek irregular verbs for your B1 exam</p>
+                    <h2>Добро пожаловать в тренажёр греческих глаголов!</h2>
+                    <p>Освойте неправильные глаголы новогреческого языка для экзамена B1</p>
                 </div>
 
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-icon">&#128218;</div>
                         <div class="stat-value" id="verbs-learned">0</div>
-                        <div class="stat-label">Verbs Learned</div>
+                        <div class="stat-label">Глаголов изучено</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon">&#9989;</div>
                         <div class="stat-value" id="correct-answers">0</div>
-                        <div class="stat-label">Correct Answers</div>
+                        <div class="stat-label">Правильных ответов</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon">&#128293;</div>
                         <div class="stat-value" id="streak-count">0</div>
-                        <div class="stat-label">Day Streak</div>
+                        <div class="stat-label">Дней подряд</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon">&#127942;</div>
                         <div class="stat-value" id="mastery-percent">0%</div>
-                        <div class="stat-label">Mastery</div>
+                        <div class="stat-label">Освоение</div>
                     </div>
                 </div>
 
                 <div class="quick-actions">
-                    <h3>Quick Start</h3>
+                    <h3>Быстрый старт</h3>
                     <div class="action-cards">
                         <button class="action-card" data-action="quick-practice">
                             <span class="action-icon">&#9889;</span>
-                            <span class="action-title">Quick Practice</span>
-                            <span class="action-desc">5 random verbs</span>
+                            <span class="action-title">Быстрая практика</span>
+                            <span class="action-desc">5 случайных глаголов</span>
                         </button>
                         <button class="action-card" data-action="weak-verbs">
                             <span class="action-icon">&#128170;</span>
-                            <span class="action-title">Weak Verbs</span>
-                            <span class="action-desc">Practice difficult ones</span>
+                            <span class="action-title">Сложные глаголы</span>
+                            <span class="action-desc">Повторить трудные</span>
                         </button>
                         <button class="action-card" data-action="new-verb">
                             <span class="action-icon">&#10024;</span>
-                            <span class="action-title">Learn New</span>
-                            <span class="action-desc">Add a new verb</span>
+                            <span class="action-title">Учить новое</span>
+                            <span class="action-desc">Добавить новый глагол</span>
                         </button>
                         <button class="action-card" data-action="full-exam">
                             <span class="action-icon">&#128187;</span>
-                            <span class="action-title">Mock Exam</span>
-                            <span class="action-desc">Test your knowledge</span>
+                            <span class="action-title">Пробный экзамен</span>
+                            <span class="action-desc">Проверить знания</span>
                         </button>
                     </div>
                 </div>
 
                 <div class="progress-section">
-                    <h3>Your Progress</h3>
+                    <h3>Ваш прогресс</h3>
                     <div class="progress-bars">
                         <div class="progress-item">
-                            <span class="progress-label">Present Tense</span>
+                            <span class="progress-label">Настоящее время</span>
                             <div class="progress-bar">
                                 <div class="progress-fill" id="progress-present" style="width: 0%"></div>
                             </div>
                             <span class="progress-percent" id="percent-present">0%</span>
                         </div>
                         <div class="progress-item">
-                            <span class="progress-label">Past Simple</span>
+                            <span class="progress-label">Аорист</span>
                             <div class="progress-bar">
                                 <div class="progress-fill" id="progress-past" style="width: 0%"></div>
                             </div>
                             <span class="progress-percent" id="percent-past">0%</span>
                         </div>
                         <div class="progress-item">
-                            <span class="progress-label">Imperfect</span>
+                            <span class="progress-label">Имперфект</span>
                             <div class="progress-bar">
                                 <div class="progress-fill" id="progress-imperfect" style="width: 0%"></div>
                             </div>
                             <span class="progress-percent" id="percent-imperfect">0%</span>
                         </div>
                         <div class="progress-item">
-                            <span class="progress-label">Future</span>
+                            <span class="progress-label">Будущее время</span>
                             <div class="progress-bar">
                                 <div class="progress-fill" id="progress-future" style="width: 0%"></div>
                             </div>
@@ -138,24 +138,25 @@
             <!-- Learn View -->
             <section id="learn-view" class="view">
                 <div class="learn-header">
-                    <h2>Learn Irregular Verbs</h2>
-                    <p>Study each verb with examples and audio</p>
+                    <h2>Изучение неправильных глаголов</h2>
+                    <p>Изучайте каждый глагол с примерами</p>
                 </div>
 
                 <div class="verb-filter">
                     <select id="verb-category-filter">
-                        <option value="all">All Verbs</option>
-                        <option value="motion">Motion Verbs</option>
-                        <option value="state">State Verbs</option>
-                        <option value="action">Action Verbs</option>
-                        <option value="communication">Communication</option>
-                        <option value="perception">Perception</option>
+                        <option value="all">Все глаголы</option>
+                        <option value="motion">Глаголы движения</option>
+                        <option value="state">Глаголы состояния</option>
+                        <option value="action">Глаголы действия</option>
+                        <option value="communication">Общение</option>
+                        <option value="perception">Восприятие</option>
+                        <option value="contract">Слитные глаголы</option>
                     </select>
                     <select id="verb-status-filter">
-                        <option value="all">All Status</option>
-                        <option value="new">Not Learned</option>
-                        <option value="learning">Learning</option>
-                        <option value="mastered">Mastered</option>
+                        <option value="all">Все статусы</option>
+                        <option value="new">Не изучено</option>
+                        <option value="learning">В процессе</option>
+                        <option value="mastered">Освоено</option>
                     </select>
                 </div>
 
@@ -179,12 +180,12 @@
 
                         <div class="conjugation-tables">
                             <div class="tense-tabs">
-                                <button class="tense-tab active" data-tense="present">Present</button>
-                                <button class="tense-tab" data-tense="past">Past Simple</button>
-                                <button class="tense-tab" data-tense="imperfect">Imperfect</button>
-                                <button class="tense-tab" data-tense="future">Future</button>
-                                <button class="tense-tab" data-tense="perfect">Perfect</button>
-                                <button class="tense-tab" data-tense="pastPerfect">Past Perfect</button>
+                                <button class="tense-tab active" data-tense="present">Настоящее</button>
+                                <button class="tense-tab" data-tense="past">Аорист</button>
+                                <button class="tense-tab" data-tense="imperfect">Имперфект</button>
+                                <button class="tense-tab" data-tense="future">Будущее</button>
+                                <button class="tense-tab" data-tense="perfect">Перфект</button>
+                                <button class="tense-tab" data-tense="pastPerfect">Плюсквамперфект</button>
                             </div>
                             <div class="conjugation-table" id="modal-conjugation-table">
                                 <!-- Populated by JavaScript -->
@@ -192,8 +193,8 @@
                         </div>
 
                         <div class="modal-actions">
-                            <button class="btn btn-secondary" id="mark-learned">Mark as Learned</button>
-                            <button class="btn btn-primary" id="practice-verb">Practice This Verb</button>
+                            <button class="btn btn-secondary" id="mark-learned">Отметить как изученное</button>
+                            <button class="btn btn-primary" id="practice-verb">Практиковать глагол</button>
                         </div>
                     </div>
                 </div>
@@ -202,34 +203,34 @@
             <!-- Practice View -->
             <section id="practice-view" class="view">
                 <div class="practice-header">
-                    <h2>Practice Mode</h2>
+                    <h2>Режим практики</h2>
                     <div class="practice-score">
-                        <span>Score: <strong id="practice-score">0</strong></span>
-                        <span>Streak: <strong id="practice-streak">0</strong></span>
+                        <span>Счёт: <strong id="practice-score">0</strong></span>
+                        <span>Серия: <strong id="practice-streak">0</strong></span>
                     </div>
                 </div>
 
                 <div class="practice-settings">
                     <div class="setting-group">
-                        <label>Tense:</label>
+                        <label>Время:</label>
                         <select id="practice-tense">
-                            <option value="all">All Tenses</option>
-                            <option value="present">Present</option>
-                            <option value="past">Past Simple</option>
-                            <option value="imperfect">Imperfect</option>
-                            <option value="future">Future</option>
-                            <option value="perfect">Perfect</option>
+                            <option value="all">Все времена</option>
+                            <option value="present">Настоящее</option>
+                            <option value="past">Аорист</option>
+                            <option value="imperfect">Имперфект</option>
+                            <option value="future">Будущее</option>
+                            <option value="perfect">Перфект</option>
                         </select>
                     </div>
                     <div class="setting-group">
-                        <label>Mode:</label>
+                        <label>Режим:</label>
                         <select id="practice-mode">
-                            <option value="multiple-choice">Multiple Choice</option>
-                            <option value="fill-blank">Fill in the Blank</option>
-                            <option value="translate">Translation</option>
+                            <option value="multiple-choice">Выбор ответа</option>
+                            <option value="fill-blank">Заполнить пропуск</option>
+                            <option value="translate">Перевод</option>
                         </select>
                     </div>
-                    <button class="btn btn-primary" id="start-practice">Start Practice</button>
+                    <button class="btn btn-primary" id="start-practice">Начать практику</button>
                 </div>
 
                 <div class="practice-area" id="practice-area">
@@ -240,21 +241,21 @@
                         <!-- Options appear here -->
                     </div>
                     <div class="practice-input" id="practice-input" style="display: none;">
-                        <input type="text" id="answer-input" placeholder="Type your answer..." autocomplete="off">
-                        <button class="btn btn-primary" id="submit-answer">Check</button>
+                        <input type="text" id="answer-input" placeholder="Введите ваш ответ..." autocomplete="off">
+                        <button class="btn btn-primary" id="submit-answer">Проверить</button>
                     </div>
                     <div class="practice-feedback" id="practice-feedback">
                         <!-- Feedback appears here -->
                     </div>
-                    <button class="btn btn-secondary" id="next-question" style="display: none;">Next Question</button>
+                    <button class="btn btn-secondary" id="next-question" style="display: none;">Следующий вопрос</button>
                 </div>
             </section>
 
             <!-- Conjugate View -->
             <section id="conjugate-view" class="view">
                 <div class="conjugate-header">
-                    <h2>Full Conjugation Challenge</h2>
-                    <p>Conjugate the verb in all persons</p>
+                    <h2>Полное спряжение</h2>
+                    <p>Проспрягайте глагол во всех лицах</p>
                 </div>
 
                 <div class="conjugate-challenge" id="conjugate-challenge">
@@ -298,9 +299,9 @@
                     </div>
 
                     <div class="challenge-actions">
-                        <button class="btn btn-secondary" id="show-hint">Show Hint</button>
-                        <button class="btn btn-primary" id="check-conjugation">Check All</button>
-                        <button class="btn btn-secondary" id="new-challenge">New Verb</button>
+                        <button class="btn btn-secondary" id="show-hint">Подсказка</button>
+                        <button class="btn btn-primary" id="check-conjugation">Проверить всё</button>
+                        <button class="btn btn-secondary" id="new-challenge">Новый глагол</button>
                     </div>
 
                     <div class="challenge-result" id="challenge-result"></div>
@@ -310,47 +311,47 @@
             <!-- Exam View -->
             <section id="exam-view" class="view">
                 <div class="exam-header">
-                    <h2>Exam Mode</h2>
-                    <p>Simulate real B1 exam conditions</p>
+                    <h2>Режим экзамена</h2>
+                    <p>Симуляция реальных условий экзамена B1</p>
                 </div>
 
                 <div class="exam-setup" id="exam-setup">
                     <div class="exam-options">
-                        <h3>Configure Your Exam</h3>
+                        <h3>Настройки экзамена</h3>
                         <div class="exam-option">
-                            <label>Number of Questions:</label>
+                            <label>Количество вопросов:</label>
                             <select id="exam-questions">
-                                <option value="10">10 Questions (Quick)</option>
-                                <option value="20" selected>20 Questions (Standard)</option>
-                                <option value="30">30 Questions (Full)</option>
+                                <option value="10">10 вопросов (быстрый)</option>
+                                <option value="20" selected>20 вопросов (стандарт)</option>
+                                <option value="30">30 вопросов (полный)</option>
                             </select>
                         </div>
                         <div class="exam-option">
-                            <label>Time Limit:</label>
+                            <label>Ограничение времени:</label>
                             <select id="exam-time">
-                                <option value="0">No Limit</option>
-                                <option value="10">10 Minutes</option>
-                                <option value="15" selected>15 Minutes</option>
-                                <option value="20">20 Minutes</option>
+                                <option value="0">Без лимита</option>
+                                <option value="10">10 минут</option>
+                                <option value="15" selected>15 минут</option>
+                                <option value="20">20 минут</option>
                             </select>
                         </div>
                         <div class="exam-option">
-                            <label>Difficulty:</label>
+                            <label>Сложность:</label>
                             <select id="exam-difficulty">
-                                <option value="easy">Easy (Common Verbs)</option>
-                                <option value="medium" selected>Medium (Mixed)</option>
-                                <option value="hard">Hard (All Tenses)</option>
+                                <option value="easy">Лёгкий (частые глаголы)</option>
+                                <option value="medium" selected>Средний (смешанный)</option>
+                                <option value="hard">Сложный (все времена)</option>
                             </select>
                         </div>
                     </div>
-                    <button class="btn btn-primary btn-large" id="start-exam">Start Exam</button>
+                    <button class="btn btn-primary btn-large" id="start-exam">Начать экзамен</button>
                 </div>
 
                 <div class="exam-active" id="exam-active" style="display: none;">
                     <div class="exam-status">
                         <div class="exam-timer" id="exam-timer">15:00</div>
                         <div class="exam-progress">
-                            Question <span id="exam-current">1</span> of <span id="exam-total">20</span>
+                            Вопрос <span id="exam-current">1</span> из <span id="exam-total">20</span>
                         </div>
                     </div>
 
@@ -363,15 +364,15 @@
                     </div>
 
                     <div class="exam-nav">
-                        <button class="btn btn-secondary" id="exam-prev" disabled>Previous</button>
-                        <button class="btn btn-primary" id="exam-next">Next</button>
-                        <button class="btn btn-success" id="exam-finish" style="display: none;">Finish Exam</button>
+                        <button class="btn btn-secondary" id="exam-prev" disabled>Назад</button>
+                        <button class="btn btn-primary" id="exam-next">Далее</button>
+                        <button class="btn btn-success" id="exam-finish" style="display: none;">Завершить экзамен</button>
                     </div>
                 </div>
 
                 <div class="exam-results" id="exam-results" style="display: none;">
                     <div class="results-header">
-                        <h3>Exam Complete!</h3>
+                        <h3>Экзамен завершён!</h3>
                         <div class="results-score">
                             <span class="score-value" id="exam-score-value">0</span>
                             <span class="score-total">/ <span id="exam-score-total">20</span></span>
@@ -385,8 +386,8 @@
                     </div>
 
                     <div class="results-actions">
-                        <button class="btn btn-secondary" id="review-answers">Review Answers</button>
-                        <button class="btn btn-primary" id="retry-exam">Try Again</button>
+                        <button class="btn btn-secondary" id="review-answers">Просмотреть ответы</button>
+                        <button class="btn btn-primary" id="retry-exam">Попробовать снова</button>
                     </div>
                 </div>
             </section>
@@ -394,7 +395,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>Greek Irregular Verbs Trainer - B1 Level | Made for exam success!</p>
+            <p>Тренажёр греческих неправильных глаголов - Уровень B1 | Для успешной сдачи экзамена!</p>
         </footer>
     </div>
 

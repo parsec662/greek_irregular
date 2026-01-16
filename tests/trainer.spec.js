@@ -5,12 +5,12 @@ test.describe('Greek Verb Trainer - Page Load & Structure', () => {
     test('should load the main page correctly', async ({ page }) => {
         await page.goto('/');
 
-        // Check page title
-        await expect(page).toHaveTitle('Greek Irregular Verbs Trainer - B1 Level');
+        // Check page title (Russian)
+        await expect(page).toHaveTitle('Тренажёр греческих неправильных глаголов - Уровень B1');
 
-        // Check header elements
-        await expect(page.locator('.logo h1')).toContainText('Greek Verb Trainer');
-        await expect(page.locator('.level-badge')).toContainText('B1 Level');
+        // Check header elements (Russian)
+        await expect(page.locator('.logo h1')).toContainText('Тренажёр греческих глаголов');
+        await expect(page.locator('.level-badge')).toContainText('Уровень B1');
     });
 
     test('should display all navigation buttons', async ({ page }) => {
@@ -19,11 +19,11 @@ test.describe('Greek Verb Trainer - Page Load & Structure', () => {
         const navButtons = page.locator('.nav-btn');
         await expect(navButtons).toHaveCount(5);
 
-        await expect(page.locator('.nav-btn[data-view="dashboard"]')).toContainText('Dashboard');
-        await expect(page.locator('.nav-btn[data-view="learn"]')).toContainText('Learn');
-        await expect(page.locator('.nav-btn[data-view="practice"]')).toContainText('Practice');
-        await expect(page.locator('.nav-btn[data-view="conjugate"]')).toContainText('Conjugate');
-        await expect(page.locator('.nav-btn[data-view="exam"]')).toContainText('Exam Mode');
+        await expect(page.locator('.nav-btn[data-view="dashboard"]')).toContainText('Главная');
+        await expect(page.locator('.nav-btn[data-view="learn"]')).toContainText('Учить');
+        await expect(page.locator('.nav-btn[data-view="practice"]')).toContainText('Практика');
+        await expect(page.locator('.nav-btn[data-view="conjugate"]')).toContainText('Спряжение');
+        await expect(page.locator('.nav-btn[data-view="exam"]')).toContainText('Экзамен');
     });
 
     test('should show dashboard view by default', async ({ page }) => {
